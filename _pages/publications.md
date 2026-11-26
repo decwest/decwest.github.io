@@ -9,7 +9,7 @@ nav_order: 2
 
 <!-- _pages/publications.md -->
 
-_Last Updated: 2026/11/13_
+_Last Updated: 2026/11/26_
 
 **Jump to**: [Journal](#journal), [International Conference](#international-conference), [Domestic Conference](#domestic-conference), [Other Presentations](#other-presentations)
 
@@ -29,6 +29,7 @@ _Last Updated: 2026/11/13_
 
 ## **Domestic Conference**
 
+- 岸海樹弥，**大西史弥**，髙橋正樹，“人とロボットのすれ違いにおける回避開始時の距離と角度が動作の可読性に及ぼす影響”，第27回計測自動制御学会　システムインテグレーション部門講演会 (**SI2026**)，3A5-24，大阪（グランキューブ大阪），2026. (Presentation date: 2026/12/10)
 - **大西史弥**，大野斗真，中野剛，傳田遊亀，髙橋正樹，“走行経路に基づく複数マスク候補の統合による屋内施設環境の意味的走行可能領域データセット自動生成”，第44回 ロボット学会学術講演会 (**RSJ 2026**)，1D4-01，金沢（金沢大学角間キャンパス自然科学本館），2026. (Presentation date: 2026/9/2)
 - **大西史弥**，髙橋正樹，“Dynamic Window Pure PursuitのNav2統合とPure Pursuit系手法の比較”，ロボティクス・メカトロニクス講演会 (**ROBOMECH 2026**)，2A2-N05，福岡（福岡国際会議場），2026. (Presentation date: 2026/7/1)
 - **大西史弥**，川崎陽祐，髙橋正樹，“すれ違い・停止判断を含む自律移動ロボットの歩行者回避戦略と病院内実験評価”，第43回 ロボット学会学術講演会 (**RSJ 2025**)，1C1-03，東京（東京科学大学大岡山キャンパス），2025. (Presentation date: 2025/9/3)
