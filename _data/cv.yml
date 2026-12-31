@@ -1,182 +1,187 @@
+# CV data in the RenderCV format (https://rendercv.com, v2.8). One file, two outputs:
+#   - the CV page of this site (layout: cv reads this file)
+#   - the PDF: from the repository root run
+#       uvx --python 3.12 --from "rendercv[full]" rendercv render _data/cv.yml --settings assets/rendercv/settings.yaml --design assets/rendercv/design.yaml --locale-catalog assets/rendercv/locale.yaml
+#     which writes assets/rendercv/rendercv_output/Fumiya_Ohnishi_CV.pdf (template and paths: assets/rendercv/*.yaml)
+# The CV page shows only `bullet` and `label`/`details` entries in the free sections, so keep to these there.
+# The sections listed under cv_hide_sections in _pages/cv.md appear only in the PDF and may use any entry type.
 cv:
   name: Fumiya Ohnishi
-  label: PhD Student
-  email: fumiya-onishi@keio.jp
+  photo: ../assets/rendercv/photo.jpg # PDF only
+  headline: PhD Student, Graduate School of Science and Technology, Keio University
   location: Yokohama, Japan
-  image: selfie_hp.jpg
-  summary: PhD student researching safe and comfortable motion generation for autonomous mobile robots in human-coexisting environments such as hospitals.
-
+  email: fumiya-onishi@keio.jp
+  website: https://decwest.github.io/
   social_networks:
     - network: GitHub
       username: Decwest
     - network: LinkedIn
       username: fumiya-ohnishi-23b124202
-    - network: X
-      username: decwxst
-
   sections:
+    Research Interests:
+      - bullet: Path design and path tracking control for comfortable navigation of autonomous mobile robots in environments shared with people, such as hospitals.
+      - bullet: "Keywords: social robot navigation, human comfort, path tracking control, mobile robot."
+
     Education:
-      - institution: Graduate School of Science and Technology, Keio University
-        location: Japan
-        area: Engineering
-        studyType: PhD
-        start_date: 2024
+      - institution: Keio University
+        area: Engineering, Graduate School of Science and Technology
+        degree: PhD
+        start_date: 2024-04
         end_date: present
+        location: Yokohama, Japan
         highlights:
-          - "Supervisor: Masaki Takahashi"
-
-      - institution: Graduate School of Science and Technology, Keio University
-        location: Japan
-        area: Engineering
-        studyType: MSc
-        start_date: 2022
-        end_date: 2024
+          - "Supervisor: Prof. Masaki Takahashi"
+          - "Dissertation (submitted): Path Design Guidelines and Tracking Control for Comfortable Mobile Robot Navigation"
+      - institution: Keio University
+        area: Engineering, Graduate School of Science and Technology
+        degree: MSc
+        start_date: 2022-04
+        end_date: 2024-03
+        location: Yokohama, Japan
         highlights:
-          - "Supervisor: Masaki Takahashi"
-          - "Thesis: 施設構造に沿ったレーンに基づく歩行者・観察者にとって安心なロボットナビゲーション (Facility-Structured Lane-Based Robot Safe Navigation for Pedestrian and Observer)"
-
-      - institution: Faculty of Science and Technology, Keio University
-        location: Japan
-        area: System Design Engineering
-        studyType: BSc
-        start_date: 2018
-        end_date: 2022
+          - "Supervisor: Prof. Masaki Takahashi"
+          - "Thesis: Facility-Structured Lane-Based Robot Safe Navigation for Pedestrian and Observer (in Japanese)"
+      - institution: Keio University
+        area: System Design Engineering, Faculty of Science and Technology
+        degree: BSc
+        start_date: 2018-04
+        end_date: 2022-03
+        location: Yokohama, Japan
         highlights:
-          - "Supervisor: Masaki Takahashi"
-          - "Thesis: ユーザの修正経路教示に基づく協働搬送ロボットの目的地推論 (Goal Inference via Corrective Path Demonstrations for Collaborative Delivery Robots)"
+          - "Supervisor: Prof. Masaki Takahashi"
+          - "Thesis: Goal Inference via Corrective Path Demonstrations for Collaborative Delivery Robots (in Japanese)"
           - Graduated at the top of the department.
 
     Experience:
       - company: Department of System Design Engineering, Keio University
-        position: "助教（有期）| Assistant Professor (Fixed-term)"
-        location: Japan
+        position: Assistant Professor (Fixed-term)
         start_date: 2025-04
         end_date: 2026-03
+        location: Yokohama, Japan
         highlights:
-          - Teaching required courses and contributing to departmental administration.
-
+          - Taught required courses and contributed to departmental administration.
       - company: Graduate School of Science and Technology, Keio University
-        position: "助教（有期・研究奨励）| Assistant Professor (Fixed-term/Research Encouragement)"
-        location: Japan
+        position: Assistant Professor (Fixed-term / Research Encouragement)
         start_date: 2024-04
         end_date: 2025-03
+        location: Yokohama, Japan
         highlights:
-          - Duties include cooperation with public relations activities, supervising on-campus examinations, and entrance examinations.
-
-      - company: SoftRoid.Inc
+          - Cooperated with public relations activities and supervised on-campus and entrance examinations.
+      - company: SoftRoid Inc.
+        url: https://www.softroid.jp/
         position: Part-time Engineer
-        location: Japan
         start_date: 2020-10
         end_date: 2025-03
-        url: https://www.softroid.jp/
+        location: Japan
         highlights:
           - Developed robot navigation systems and image processing pipelines.
-
-      - company: Sony R&D Center Robotics
-        position: Internship
-        location: Japan
+      - company: Sony R&D Center, Robotics
+        url: https://www.sony.com/ja/SonyInfo/research/technologies/mobile-manipulator/
+        position: Intern
         start_date: 2023-02
         end_date: 2023-03
-        url: https://www.sony.com/ja/SonyInfo/research/technologies/mobile-manipulator/
-
-      - company: HONDA R&D Robotics
-        position: Internship
         location: Japan
+      - company: Honda R&D, Robotics
+        url: https://www.honda.co.jp/robotics/
+        position: Intern
+        date: 2022-09 # the PDF prints this line, the CV page reads the next two
         start_date: 2022-09
         end_date: 2022-09
-        url: https://www.honda.co.jp/robotics/
+        location: Japan
+
+    Journal Articles:
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “DWPP: Dynamic Window Pure Pursuit Considering Velocity and Acceleration Constraints,” *Robotics and Autonomous Systems*, Vol. 208, 105839, 2027. [doi:10.1016/j.robot.2026.105839](https://doi.org/10.1016/j.robot.2026.105839)"
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “ECPP: Error-Compensated Pure Pursuit for Transient Response Shaping and Convergence from Large Tracking Errors,” *IEEE Access*, Early Access, 2026. [doi:10.1109/ACCESS.2026.3769120](https://doi.org/10.1109/ACCESS.2026.3769120)"
+      - number: "**Fumiya Ohnishi**, Toma Ohno, Tsuyoshi Nakano, Yuki Denda, and Masaki Takahashi, “Automatic Generation of Semantic Traversability Datasets for Indoor Facilities by Path-Based Integration of Multiple Segmentation Mask Candidates,” *Journal of the Robotics Society of Japan*, Letter, advance publication, November 2026 (in Japanese). [link](https://www.rsj.or.jp/pub/jrsj/advpub/261109-2.html)"
+      - number: "**Fumiya Ohnishi**, Gloria Beraldo, and Masaki Takahashi, “Evaluating the Comfort of Robot Paths in Varying-Width Corridors: Passenger vs. Observer Perspectives,” *Frontiers in Robotics and AI*, Vol. 13, 1971439, 2026. [doi:10.3389/frobt.2026.1971439](https://doi.org/10.3389/frobt.2026.1971439)"
+
+    International Conference Papers:
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “Dynamic Window Pure Pursuit for Robot Path Tracking Considering Velocity and Acceleration Constraints,” *Proceedings of the 19th International Conference on Intelligent Autonomous Systems (IAS-19)*, pp. 219–230, Genoa, Italy, July 2025. [doi:10.1007/978-3-032-33871-6_16](https://doi.org/10.1007/978-3-032-33871-6_16)"
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “The Effect of Robot Pose and Distance on Pedestrian and Observer Comfort During Passing,” *2024 33rd IEEE International Conference on Robot and Human Interactive Communication (RO-MAN)*, pp. 646–651, Pasadena, USA, August 2024. [doi:10.1109/RO-MAN60168.2024.10731295](https://doi.org/10.1109/RO-MAN60168.2024.10731295)"
+      - number: "**Fumiya Ohnishi**, Yosuke Kawasaki, and Masaki Takahashi, “Rush-out Risk Mapping from Human Operational Commands Considering Field Context,” *2023 32nd IEEE International Conference on Robot and Human Interactive Communication (RO-MAN)*, pp. 1196–1201, Busan, Korea, August 2023. [doi:10.1109/RO-MAN57019.2023.10309633](https://doi.org/10.1109/RO-MAN57019.2023.10309633)"
+      - number: "**Fumiya Ohnishi**, Yosuke Kawasaki, and Masaki Takahashi, “Goal Inference via Corrective Path Demonstration for Human-Robot Collaboration,” *Proceedings of the 17th International Conference on Intelligent Autonomous Systems (IAS-17)*, pp. 15–28, Zagreb, Croatia, June 2022. [doi:10.1007/978-3-031-22216-0_2](https://doi.org/10.1007/978-3-031-22216-0_2)"
+      - number: "**Fumiya Ohnishi**, Yosuke Kawasaki, and Masaki Takahashi, “Investigation of an Autonomous Mobile Robot’s Avoidance Motion for Pedestrian and Observer Comfort in a Hospital Environment,” *2024 IEEE International Conference on Robotics and Automation (ICRA) Workshop on Nursing Robotics*, Yokohama, Japan, May 2024 (poster)."
+
+    Open-Source Software:
+      - bullet: "**Dynamic Window Pure Pursuit (DWPP)**: officially integrated into the Regulated Pure Pursuit Controller of [Nav2](https://github.com/ros-navigation/navigation2/pull/5783), the navigation framework of ROS 2 (parameter `use_dynamic_window`), 2026."
+      - bullet: "**Error-Compensated Pure Pursuit (ECPP)**: [Nav2 controller plugin](https://github.com/decwest/nav2_error_compensated_pure_pursuit_controller) and [simulation code](https://github.com/decwest/ecpp), 2026."
+
+    Talks at Developer Conferences:
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “Dynamic Window Pure Pursuit in Nav2 Regulated Pure Pursuit,” *ROSCon Global 2026*, Toronto, Canada, September 2026."
+      - number: "Tomoya Fujita and **Fumiya Ohnishi**, “ros2log new CLI and rcl_logging_implementation for Lyrical Luth,” *ROSCon Global 2026*, Toronto, Canada, September 2026."
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “Official Integration of Dynamic Window Pure Pursuit into the Nav2 Regulated Pure Pursuit Controller,” *ROSConJP 2026*, Tsukuba, Japan, August 2026 (in Japanese)."
+      - number: "**Fumiya Ohnishi** and Tomoya Fujita, “ros2log: Development of an Official CLI That Unifies the Logging Control of ROS 2,” *ROSConJP 2026*, Tsukuba, Japan, August 2026 (in Japanese)."
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “DWPP: Proposal of Pure Pursuit Considering Velocity and Acceleration Constraints Using a Dynamic Window and Release of Its Nav2 Plugin,” *ROSConJP 2025*, Nagoya, Japan, September 2025 (in Japanese)."
+
+    Domestic Conference Papers (in Japanese):
+      - number: "Mikiya Kishi, **Fumiya Ohnishi**, and Masaki Takahashi, “Effects of Avoidance Start Distance and Angle on Robot Motion Legibility During Human–Robot Passing,” *The 27th SICE System Integration Division Annual Conference (SI2026)*, 3A5-24, Osaka, Japan, December 2026."
+      - number: "**Fumiya Ohnishi**, Toma Ohno, Tsuyoshi Nakano, Yuki Denda, and Masaki Takahashi, “Automatic Generation of Semantic Traversability Datasets for Indoor Facilities by Path-Based Integration of Multiple Segmentation Mask Candidates,” *The 44th Annual Conference of the Robotics Society of Japan (RSJ 2026)*, 1D4-01, Kanazawa, Japan, September 2026."
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “Nav2 Integration of Dynamic Window Pure Pursuit and Comparison of Pure Pursuit Variants,” *JSME Conference on Robotics and Mechatronics (ROBOMECH 2026)*, 2A2-N05, Fukuoka, Japan, July 2026."
+      - number: "**Fumiya Ohnishi**, Yosuke Kawasaki, and Masaki Takahashi, “Pedestrian Avoidance Strategy with Passing and Stopping Decisions for an Autonomous Mobile Robot and Its Experimental Evaluation in a Hospital,” *The 43rd Annual Conference of the Robotics Society of Japan (RSJ 2025)*, 1C1-03, Tokyo, Japan, September 2025."
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “The Effect of Wall-Following and Pose-Changing Movement on Passenger Comfort of Autonomous Mobile Robots,” *Dynamics and Design Conference 2025 (D&D 2025)*, OS9-2-1-02, Okinawa, Japan, August 2025."
+      - number: "**Fumiya Ohnishi** and Masaki Takahashi, “DWPP: A Dynamic Window-based Pure Pursuit Method Considering Velocity and Acceleration Constraints,” *JSME Conference on Robotics and Mechatronics (ROBOMECH 2025)*, 2A2-Q09, Yamagata, Japan, June 2025."
+      - number: "**Fumiya Ohnishi**, Tsuyoshi Nakano, Yuki Denda, Naoto Ozaki, and Masaki Takahashi, “Automatic Traversability Dataset Generation by Selecting Segment Anything Model’s Masks Based on Robot Path,” *The 25th SICE System Integration Division Annual Conference (SI2024)*, 1F4-08, Morioka, Japan, December 2024."
+      - number: "**Fumiya Ohnishi**, Yosuke Kawasaki, and Masaki Takahashi, “Motion Planning of Give-Way Behavior Along the Facility Structure for Hospital Transport Robot,” *JSME Conference on Robotics and Mechatronics (ROBOMECH 2023)*, 2P1-G03, Nagoya, Japan, June 2023."
+      - number: "**Fumiya Ohnishi**, Yosuke Kawasaki, and Masaki Takahashi, “Goal Inference via Corrective Path Demonstration for Collaborative Delivery Robot,” *JSME Conference on Robotics and Mechatronics (ROBOMECH 2022)*, 1A1-T07, Sapporo, Japan, June 2022."
+
+    Honors & Awards:
+      - bullet: "**Poster Award**, The AI and Advanced Programming Consortium (AIC), Keio University, 2023."
+      - bullet: "**Excellent Student Award**, The Robotics Society of Japan, 2022."
+      - bullet: "**Keio Engineering Foundation Award**, Keio Engineering Foundation, 2022. Best honors student in the department."
+      - bullet: "**Hatakeyama Award**, The Japan Society of Mechanical Engineers, 2022."
+      - bullet: "**Outstanding Presentation Award for Graduation Research**, Department of System Design Engineering, Keio University, 2022."
+      - bullet: "**Educational Contribution Award**, The AI and Advanced Programming Consortium (AIC), Keio University, 2022."
+      - bullet: "**4th Place**, AWS Robot Delivery Challenge, 2020. 2nd place in the semifinal, 118 teams in total."
+      - bullet: "**5th Place**, NHK Robocon (Team Ilias, Keio University), 2020."
+      - bullet: "**1st Place**, RoboCup Junior Chiba Line Trace Robot Challenge, 2013."
+
+    Scholarships & Grants:
+      - bullet: "**Amano Institute of Technology Scholarship**, Graduate School of Science and Technology, Keio University, 2026."
+      - bullet: "**Doctorate Student Grant-in-Aid Program from Ushioda Memorial Fund**, Keio University, 2024, 2025, and 2026."
+      - bullet: "**KLL Doctor’s Program Research Grant**, Keio Leading-edge Laboratory of Science and Technology, 2025 and 2026. Supported the presentations at IAS-19 and ROSCon Global 2026."
+      - bullet: "**Koizumi Fund Subsidy for Overseas Travel Expenses for Graduate Students**, Keio University, 2025. Supported the presentation at IAS-19."
+      - bullet: "**Overseas Conference Travel Grant**, Keio Engineering Foundation, 2025. Supported the presentation at IAS-19."
+      - bullet: "**Research Encouragement Scholarship for Graduate Students**, Keio University, 2024."
+      - bullet: "**KLL Master’s Program Research Grant**, Keio Leading-edge Laboratory of Science and Technology, 2022. Supported the presentation at IAS-17."
+      - bullet: "**The 111 Mita-kai Commemorative Scholarship**, Keio University, 2021. Awarded to five students from all faculties."
 
     Teaching:
-      - bullet: "**[Introduction to Deep Learning](https://github.com/Toshiki-Keio/introduction-to-deep-learning)**, Keio University AI Consortium, Japan (2022-04 -- 2023-03). Taught deep neural networks for time series data."
-      - bullet: "**[Introduction to ROS](https://decwest.github.io/introduction-to-ros/)**, Keio University AI Consortium, Japan (2021-09 -- 2022-03). Taught the basics of ROS, RViz, and Gazebo."
-      - bullet: "**Computer Programming Exercise (Python)**, Keio University, Japan (2022-09 -- 2024-03). Teaching Assistant."
+      - bullet: "**Computer Programming Exercise (Python)**, Keio University, Instructor, Fall 2025."
+      - bullet: "**Laboratories in Science and Technology** (theme: Metal Cutting), Keio University, Instructor, Fall 2025."
+      - bullet: "**Laboratories in System Design Engineering 2** (theme: Design of Feedback Control Systems), Keio University, Instructor, Spring 2025."
+      - bullet: "**Computer Programming Exercise (Python)**, Keio University, Teaching Assistant, Sept 2022 – Mar 2024."
+      - bullet: "**[Introduction to Deep Learning](https://github.com/Toshiki-Keio/introduction-to-deep-learning)**, Keio University AI Consortium, Instructor, Apr 2022 – Mar 2023."
+      - bullet: "**[Introduction to ROS](https://decwest.github.io/introduction-to-ros/)**, Keio University AI Consortium, Instructor, Sept 2021 – Mar 2022."
 
     Projects:
       - name: Humonii
         start_date: 2023-04
         end_date: 2024-09
         highlights:
-          - Developed a shared control algorithm for the semi-autonomous electric wheelchair "Feeling".
-          - "Homepage: [humonii.com](https://www.humonii.com/)"
-          - "YouTube: [shared-control demonstration](https://youtu.be/-udQ3dNQ-l8?si=hS4k8vHkAoBS7gFL)"
-
+          - Developed a shared control algorithm for the semi-autonomous electric wheelchair “Feeling”.
+          - "Links: [humonii.com](https://www.humonii.com/), [demonstration video](https://youtu.be/-udQ3dNQ-l8?si=hS4k8vHkAoBS7gFL)"
       - name: BMI BrainPic
-        start_date: 2022-11
-        end_date: 2022-11
+        date: 2022-11
         highlights:
           - Developed a navigation and safety system for a semi-autonomous electric wheelchair.
-          - "Website: [BMI BrainPic](https://www.brain.bio.keio.ac.jp/2022/12/05/bmi-brainpic/)"
-
-      - name: NHK Robocon
+          - "Links: [BMI BrainPic](https://www.brain.bio.keio.ac.jp/2022/12/05/bmi-brainpic/)"
+      - name: NHK Robocon (Team Ilias, Keio University)
         start_date: 2019-10
         end_date: 2021-08
         highlights:
-          - Led the software team and designed navigation and task execution modules for a mobile robot.
-          - Built a Gazebo simulator so the team could test software during COVID-19 lockdowns.
-          - "Code: [nhk2021_ilias](https://github.com/KeioRoboticsAssociation/nhk2021_ilias)"
-          - "Report: [NHK Robocon 2020 result](https://keiorogiken.wordpress.com/2020/09/27/nhk%e5%ad%a6%e7%94%9f%e3%83%ad%e3%83%9c%e3%82%b3%e3%83%b32020%e3%81%a7%e6%8a%95%e7%a5%a85%e4%bd%8d%e3%82%92%e9%a0%82%e3%81%8d%e3%81%be%e3%81%97%e3%81%9f%ef%bc%81/)"
-
+          - Led the software team and designed navigation and task execution modules for a mobile robot. 5th place in NHK Robocon 2020.
+          - "Links: [code](https://github.com/KeioRoboticsAssociation/nhk2021_ilias), [report](https://keiorogiken.wordpress.com/2020/09/27/nhk%e5%ad%a6%e7%94%9f%e3%83%ad%e3%83%9c%e3%82%b3%e3%83%b32020%e3%81%a7%e6%8a%95%e7%a5%a85%e4%bd%8d%e3%82%92%e9%a0%82%e3%81%8d%e3%81%be%e3%81%97%e3%81%9f%ef%bc%81/)"
       - name: AWS Robot Delivery Challenge
         start_date: 2020-03
         end_date: 2020-09
         highlights:
-          - Led the team and developed a mobile robot navigation system.
-          - "Interview: [Robot Start article](https://robotstart.info/2020/09/11/aws-robot-delivery-challenge-0915.html)"
-          - "Report: [AWS Robot Delivery Challenge result](https://keiorogiken.wordpress.com/2020/09/15/aws-robot-delivery-challenge%E6%9C%AC%E6%88%A6%E3%81%AB%E5%87%BA%E5%A0%B4%E3%81%97%E3%80%81%E6%B1%BA%E5%8B%9D%E3%81%AB%E9%80%B2%E5%87%BA%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%EF%BC%81/)"
-          - "YouTube semifinal: [match video](https://youtu.be/wjuNznYEFNg?si=5bOcCQYdzhTnrij8&t=1112)"
-          - "YouTube final: [match video](https://youtu.be/Tvhe4P3MiTU?si=U5tzymnj8sWJQFRj&t=1174)"
+          - Led the team and developed a mobile robot navigation system. 2nd place in the semifinal and 4th place in the final out of 118 teams.
+          - "Links: [interview](https://robotstart.info/2020/09/11/aws-robot-delivery-challenge-0915.html), [report](https://keiorogiken.wordpress.com/2020/09/15/aws-robot-delivery-challenge%E6%9C%AC%E6%88%A6%E3%81%AB%E5%87%BA%E5%A0%B4%E3%81%97%E3%80%81%E6%B1%BA%E5%8B%9D%E3%81%AB%E9%80%B2%E5%87%BA%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%EF%BC%81/), [semifinal video](https://youtu.be/wjuNznYEFNg?si=5bOcCQYdzhTnrij8&t=1112), [final video](https://youtu.be/Tvhe4P3MiTU?si=U5tzymnj8sWJQFRj&t=1174)"
 
-    Skills:
-      - name: Software
-        icon: fa-solid fa-code
-        keywords: "C/C++, Python, JavaScript, ROS, Gazebo, Docker, AWS, WSL2"
-
-      - name: Hardware
-        icon: fa-solid fa-microchip
-        keywords: "Mbed, Arduino, Jetson, 3D CAD, soldering"
-
-    Awards:
-      - title: "ポスター賞 | Excellent Poster Award"
-        date: 2023-03
-        awarder: Keio University AI Consortium
-
-      - title: "優秀学生賞 | Excellent Student Award"
-        date: 2022-02
-        awarder: The Robotics Society of Japan
-
-      - title: "慶応工学会賞 | Keio Engineering Foundation Award"
-        date: 2022-03
-        awarder: Keio Engineering Foundation
-        summary: Best honors student in the department.
-
-      - title: "畠山賞 | Hatakeyama Award"
-        date: 2022-03
-        awarder: The Japan Society of Mechanical Engineers
-
-      - title: "卒業研究優秀発表賞 | Excellent Bachelor's Thesis Presentation Award"
-        date: 2022-03
-        awarder: Department of System Design Engineering, Keio University
-
-      - title: "教育貢献賞 | Education Contribution Award"
-        date: 2022-03
-        awarder: Keio University AI Consortium
-
-    Scholarships:
-      - bullet: "**博士課程学生研究支援プログラム（潮田記念基金）**, 2024-04."
-      - bullet: "**研究のすゝめ奨学金**, 2024-04."
-      - bullet: "**111年三田会記念大学奨学基金**, 2021-09. Five students from all faculties of Keio University were accepted."
-
-    Robot Competitions:
-      - bullet: "**AWS Robot Delivery Challenge**, 2021. 2nd place in semifinal and 4th place in final out of 118 teams."
-      - bullet: "**NHK Robocon**, 2020. 5th place, Team Ilias from Keio University."
-      - bullet: "**Robocup Junior Chiba Line Trace Robot Challenge**, 2013. 1st place."
-
-    Certificates:
-      - name: EIKEN Grade 1（英検一級）
-        date: 2020-08
-
-      - name: TOEIC 930
-        date: 2020-10
-
-      - name: "Driver's license in Japan（普通運転免許）"
-        date: 2018-09
+    Skills & Languages:
+      - label: Software
+        details: C/C++, Python, JavaScript, ROS / ROS 2, Gazebo, Docker, AWS
+      - label: Hardware
+        details: Mbed, Arduino, Jetson, 3D CAD
+      - label: English
+        details: EIKEN Grade 1 (2020), TOEIC 930 (2020)
