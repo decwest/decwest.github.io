@@ -27,13 +27,13 @@ latest_posts:
   limit: 3
 ---
 
-_Last Updated: 2026/10/23_
+_Last Updated: 2027/01/01_
 
 慶應義塾大学大学院 理工学研究科 後期博士課程3年の大西史弥です。
 
-病院などの人と共存する環境で、自律移動ロボットが安全・安心に移動するための技術について研究しています。
+病院などの人と共存する環境で、自律移動ロボットが快適に移動するための経路設計と経路追従制御について研究しています。
 
-キーワード：ソーシャルロボットナビゲーション、安全・安心、移動ロボット，ロボットビジョン
+キーワード：ソーシャルロボットナビゲーション、快適性、経路追従制御、移動ロボット
 
 <br/>
 
@@ -45,10 +45,23 @@ _Last Updated: 2026/10/23_
     }
   }
 
-  .video-container {
+  .video-grid {
     clear: both;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .video-item {
+    min-width: 0;
+  }
+
+  .video-container {
     position: relative;
-    padding-top: 56.25%; /* 16:9 アスペクト比 */
+    width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 12px;
   }
@@ -64,10 +77,19 @@ _Last Updated: 2026/10/23_
 
   .video-caption {
     font-weight: bold;
-    margin: 0.8em 0 1.5em;
+    margin: 0.8em 0 0;
+  }
+
+  @media (min-width: 768px) {
+    .video-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: none;
+    }
   }
 </style>
 
+<div class="video-grid">
+<div class="video-item">
 <!-- YouTube 動画 -->
 <div class="video-container">
   <iframe
@@ -79,7 +101,9 @@ _Last Updated: 2026/10/23_
   </iframe>
 </div>
 <p class="video-caption">研究紹介動画（中高生向け）</p>
+</div>
 
+<div class="video-item">
 <!-- ROSCon JP 2026: DWPP -->
 <div class="video-container">
   <iframe
@@ -94,7 +118,9 @@ _Last Updated: 2026/10/23_
 <p class="video-caption">
   Dynamic Window Pure PursuitのNav2 Regulated Pure Pursuit Controllerへの公式統合（ROSCon JP 2026）
 </p>
+</div>
 
+<div class="video-item">
 <!-- ROSCon JP 2026: ros2log -->
 <div class="video-container">
   <iframe
@@ -109,7 +135,9 @@ _Last Updated: 2026/10/23_
 <p class="video-caption">
   ros2log: ROS 2のログ制御を統合する公式CLIの開発（ROSCon JP 2026）
 </p>
+</div>
 
+<div class="video-item">
 <!-- ROSCon JP 2026: パネルトーク -->
 <div class="video-container">
   <iframe
@@ -124,6 +152,8 @@ _Last Updated: 2026/10/23_
 <p class="video-caption">
   パネルトーク：ROS Japan Developer Kaigi(会議) のこれまでとこれから（ROSCon JP 2026）
 </p>
+</div>
+</div>
 
 <script src="https://player.vimeo.com/api/player.js"></script>
 

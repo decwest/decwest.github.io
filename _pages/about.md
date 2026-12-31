@@ -27,13 +27,13 @@ latest_posts:
   limit: 3
 ---
 
-_Last Updated: 2026/10/23_
+_Last Updated: 2027/01/01_
 
 I am Fumiya Ohnishi, a third-year PhD student at the Graduate School of Science and Technology, Keio University.
 
-I am researching technologies for generating safe and comfortable movement of autonomous mobile robots in environments where humans coexist, such as hospitals.
+I am researching path design and path tracking control for comfortable navigation of autonomous mobile robots in environments shared with people, such as hospitals.
 
-Keywords: social robot navigation, human comfort, mobile robot, robot vision
+Keywords: social robot navigation, human comfort, path tracking control, mobile robot
 
 <br/>
 
@@ -45,10 +45,23 @@ Keywords: social robot navigation, human comfort, mobile robot, robot vision
     }
   }
 
-  .video-container {
+  .video-grid {
     clear: both;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .video-item {
+    min-width: 0;
+  }
+
+  .video-container {
     position: relative;
-    padding-top: 56.25%; /* 16:9 アスペクト比 */
+    width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 12px;
   }
@@ -64,10 +77,19 @@ Keywords: social robot navigation, human comfort, mobile robot, robot vision
 
   .video-caption {
     font-weight: bold;
-    margin: 0.8em 0 1.5em;
+    margin: 0.8em 0 0;
+  }
+
+  @media (min-width: 768px) {
+    .video-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: none;
+    }
   }
 </style>
 
+<div class="video-grid">
+<div class="video-item">
 <!-- YouTube 動画 -->
 <div class="video-container">
   <iframe
@@ -79,7 +101,9 @@ Keywords: social robot navigation, human comfort, mobile robot, robot vision
   </iframe>
 </div>
 <p class="video-caption">My research introduction video (Japanese)</p>
+</div>
 
+<div class="video-item">
 <!-- ROSCon Global 2026: DWPP -->
 <div class="video-container">
   <iframe
@@ -94,7 +118,9 @@ Keywords: social robot navigation, human comfort, mobile robot, robot vision
 <p class="video-caption">
   Dynamic Window Pure Pursuit in Nav2 Regulated Pure Pursuit at ROSCon Global 2026 (English)
 </p>
+</div>
 
+<div class="video-item">
 <!-- ROSCon Global 2026: ros2log -->
 <div class="video-container">
   <iframe
@@ -109,6 +135,8 @@ Keywords: social robot navigation, human comfort, mobile robot, robot vision
 <p class="video-caption">
   ros2log new CLI and rcl_logging_implementation for Lyrical Luth at ROSCon Global 2026 (English)
 </p>
+</div>
+</div>
 
 <script src="https://player.vimeo.com/api/player.js"></script>
 
